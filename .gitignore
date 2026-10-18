@@ -87,3 +87,14 @@ Desktop.ini
 *.pfx
 
 *.snk
+
+# Local authentication, browser profiles and diagnostic run output
+user.config*
+*.dpapi
+BrowserProfile/
+EBWebView/
+browser-probe-*/
+browser-login-status-*.json
+idle-login-ready-*.json
+**/work/
+*.nupkg

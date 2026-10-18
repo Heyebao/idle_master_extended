@@ -15,7 +15,10 @@ namespace steam_idle
         public frmMain(long appid)
         {
             InitializeComponent();
-            picApp.Load("http://cdn.akamai.steamstatic.com/steam/apps/" + appid.ToString() + "/header_292x136.jpg");
+
+            // This helper window is launched hidden, so its game header is purely
+            // cosmetic.  Keep Steam idling independent from Steam CDN failures
+            // such as missing images, gateway errors, and network timeouts.
         }
 
         private void frmMain_Load(object sender, EventArgs e)

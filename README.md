@@ -1,3 +1,15 @@
+# Idle Master Extended — Heyebao 本地修复版
+
+基于上游 **v1.10.0**（提交 `0d2800e9955d99ba6fd0a8ac56d8ea12cc5859bc`）。
+
+- 修复隐藏的 `steam-idle` 辅助窗口同步下载游戏封面的问题，使挂卡启动不依赖装饰图片的 CDN 请求。
+- 保存 Windows 安全启动、状态检查、独立本地登录辅助工具及合成数据测试。
+- [中文使用、隐私和验证说明](tools/windows/README.zh-CN.md)
+
+此分支保存已在本地做过的修改，不代表上游最新版本。完整上游源码、历史和许可证保留在仓库中。
+
+---
+
 [![Build status](https://ci.appveyor.com/api/projects/status/96wf12emnlbmo4sj?svg=true)](https://ci.appveyor.com/project/JonasNilson/idle-master-extended)
 ![Github All Releases](https://img.shields.io/github/downloads/JonasNilson/idle_master_extended/total.svg)
 
