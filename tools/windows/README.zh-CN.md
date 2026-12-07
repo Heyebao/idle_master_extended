@@ -29,11 +29,11 @@
 
 ## 源码修复
 
-`steam-idle Source/steam-idle/frmMain.cs` 删除隐藏窗口构造函数中的 `picApp.Load(...)`。这避免了封面不存在、网关错误或网络超时影响辅助程序启动。没有更改并发挂卡算法；Fast mode 等属于本机设置，不属于本次源码补丁。
+封面修复已移植到 `steam-idle Source/steam-idle/FormSteamIdle.cs`。隐藏窗口初始化时会跳过图片请求，使缺图、网关错误或网络超时不会阻塞辅助程序启动。
 
-编译旧版辅助程序时，将仓库根目录的 `Steamworks.NET.dll` 放到 `steam-idle Source/packages/`（该目录不提交），再用支持旧 .NET Framework 工程的 MSBuild 构建 `steam-idle Source/steam-idle/steam-idle.csproj`。原有完整应用源码保留在 `Source/`。
+开发分支需要 x64 Windows 和 .NET Framework 4.8。用支持 .NET Framework 4.8 的 Visual Studio MSBuild 构建 `Source/IdleMasterExtended.sln`，选择 `Release | x64`。构建会同时编译辅助程序，并把它、Steam 运行库和 `Languages/` 放到 `Source/IdleMasterExtended/bin/x64/Release/`。Windows 启动和登录工具的既有验证针对已安装的 v1.10.0。
 
-## 验证（2026-10-18）
+## v1.10.0 工具验证（2026-10-18）
 
 - 修复后的 `steam-idle` Release/x86 构建通过。本机 MSBuild 回退到工具集 4.0，提示缺少 .NET 4.0 参考程序集并使用已安装程序集；这不是干净的旧版 SDK 构建环境。
 - 登录工具的 21 项合成数据断言通过，覆盖配置写入、原设置保留、加密备份还原和范围限制。

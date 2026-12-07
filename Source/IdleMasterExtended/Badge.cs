@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Diagnostics;
 using System.Globalization;
+using System.IO;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using HtmlAgilityPack;
@@ -36,7 +37,13 @@ namespace IdleMasterExtended
             if (InIdle)
                 return idleProcess;
 
-            idleProcess = Process.Start(new ProcessStartInfo("steam-idle.exe", AppId.ToString()) { WindowStyle = ProcessWindowStyle.Hidden });
+            var applicationDirectory = AppDomain.CurrentDomain.BaseDirectory;
+            var helperPath = Path.Combine(applicationDirectory, "steam-idle.exe");
+            idleProcess = Process.Start(new ProcessStartInfo(helperPath, StringId)
+            {
+                WorkingDirectory = applicationDirectory,
+                WindowStyle = ProcessWindowStyle.Hidden
+            });
             return idleProcess;
         }
 
